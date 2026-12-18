@@ -1,0 +1,319 @@
+:root {
+  --bg-color: #0f0f0f;
+  --container-bg: #1e1e1e;
+  --input-bg: #2a2a2a;
+  --text-color: #f3f4f6;
+  --primary: #dc2626;
+  --primary-hover: #b91c1c;
+  --accent: #ef4444;
+  --error: #dc2626;
+  --success: #16a34a;
+  --warning: #facc15;
+  --radius: 0.5rem;
+  --shadow: 0 4px 24px rgba(255, 0, 0, 0.2);
+}
+
+.admin-app {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Rowdies', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.admin-app * {
+  box-sizing: border-box;
+}
+
+.admin-app h1,
+.admin-app h2 {
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.admin-app h2 {
+  font-size: 1.5rem;
+}
+
+.admin-app .header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  text-align: left;
+  color: var(--primary);
+}
+
+.admin-app .container,
+.admin-app .form-container,
+.admin-app .login-box {
+  display: block;
+  max-width: 720px;
+  width: 100%;
+  margin: auto;
+  background-color: var(--container-bg);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.admin-app input,
+.admin-app textarea,
+.admin-app select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  background-color: var(--input-bg);
+  border: 1px solid #3b3b3b;
+  border-radius: var(--radius);
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.admin-app input[type='checkbox'] {
+  width: auto;
+  margin-top: 0;
+}
+
+.admin-app input[type='file'] {
+  width: auto;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0;
+}
+
+.admin-app #backupExport ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.admin-app textarea {
+  resize: vertical;
+}
+
+.admin-app button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.admin-app button:hover {
+  background-color: var(--primary-hover);
+}
+
+.admin-app pre {
+  background-color: #111;
+  padding: 1rem;
+  margin-top: 2rem;
+  border-radius: var(--radius);
+  white-space: pre-wrap;
+  font-family: monospace;
+  overflow-x: auto;
+  border: 1px solid #2f2f2f;
+}
+
+.admin-app .nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.admin-app .nav a,
+.admin-app .nav button.nav-btn {
+  text-decoration: none;
+  padding: 1rem;
+  margin-top: 0;
+  display: block;
+  background-color: #222;
+  color: white;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.admin-app .nav a:hover,
+.admin-app .nav button.nav-btn:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.admin-app .nav a.active,
+.admin-app .nav button.nav-btn.active {
+  background-color: var(--primary);
+  color: white;
+  border: 1px solid #fff;
+}
+
+.admin-app img.preview {
+  margin-top: 1rem;
+  max-width: 200px;
+  border-radius: var(--radius);
+}
+
+.admin-app .header {
+  background-color: #1e1e1e;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--primary);
+}
+
+.admin-app .profile-wrapper {
+  margin-left: auto;
+  position: relative;
+}
+
+.admin-app .profile-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.admin-app .profile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+  color: white;
+}
+
+.admin-app .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  left: auto;
+  background-color: var(--container-bg);
+  border: 1px solid #333;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  z-index: 1000;
+  min-width: 200px;
+}
+
+.admin-app .dropdown-menu a,
+.admin-app .dropdown-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  margin-top: 0;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.admin-app .dropdown-menu a:hover,
+.admin-app .dropdown-menu button:hover {
+  background-color: var(--primary-hover);
+  color: white;
+}
+
+.admin-app .profile-container:hover .dropdown-menu,
+.admin-app .profile-container:focus-within .dropdown-menu {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .admin-app {
+    padding: 1rem;
+  }
+
+  .admin-app .form-container,
+  .admin-app .container,
+  .admin-app .login-box {
+    padding: 1.5rem;
+  }
+
+  .admin-app button {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+}
+
+.admin-app .panel {
+  display: none;
+  margin-top: 2rem;
+}
+
+.admin-app .panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.admin-app .session-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.admin-app .session-table th,
+.admin-app .session-table td {
+  padding: 8px 12px;
+  border: 1px solid #aaa;
+  text-align: left;
+}
+
+.admin-app .notification-list p {
+  padding: 6px 0;
+  border-bottom: 1px dashed #555;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.admin-app .notification-item {
+  border-bottom: 1px dotted #666;
+  padding: 8px 10px;
+}
+
+.admin-app .notif-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-app .notif-text {
+  flex: 1;
+  word-break: break-word;
+  white-space: normal;
+  font-size: 0.95em;
+  max-width: calc(100% - 40px);
+}
+
+.admin-app .notif-checkbox {
+  flex-shrink: 0;
+  margin-left: auto;
+}
