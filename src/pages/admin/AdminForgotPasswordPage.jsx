@@ -26,7 +26,13 @@ export default function AdminForgotPasswordPage() {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen p-6 relative bg-gradient-to-r from-purple-700 via-indigo-800 to-blue-900">
+    <div
+      className="flex justify-center items-center h-screen p-6 relative bg-gradient-to-r from-purple-700 via-indigo-800 to-blue-900"
+      style={{
+        fontFamily:
+          'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      }}
+    >
       <style>{`
         @keyframes fpGradientAnimation {
           0% { background-position: 0% 50%; }
