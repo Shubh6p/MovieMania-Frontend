@@ -37,13 +37,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div
-      className="flex justify-center items-center p-6 relative h-screen overflow-hidden bg-gradient-to-r from-purple-700 via-indigo-800 to-blue-900"
-      style={{
-        fontFamily:
-          'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-      }}
-    >
+    <div className="flex justify-center items-center p-6 relative h-screen overflow-hidden bg-gradient-to-r from-purple-700 via-indigo-800 to-blue-900">
       <style>{`
         @keyframes gradientAnimation {
           0% { background-position: 0% 50%; }
