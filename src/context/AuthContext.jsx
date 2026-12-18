@@ -11,17 +11,33 @@ export function AuthProvider({ children }) {
   );
   const [profile, setProfile] = useState(null);
 
-  const refreshProfile = useCallback(async (userOverride) => {
-    const targetUser = userOverride || sessionStorage.getItem('admin_user');
-    if (!targetUser || !sessionStorage.getItem('jwt_token')) return null;
-    try {
-      const data = await getProfile(targetUser);
-      setProfile(data);
-      return data;
-    } catch {
-      return null;
-    }
+  const logout = useCallback(() => {
+    sessionStorage.removeItem('admin_auth');
+    sessionStorage.removeItem('admin_user');
+    sessionStorage.removeItem('jwt_token');
+    setToken('');
+    setUsername('');
+    setProfile(null);
+    setIsAuthenticated(false);
   }, []);
+
+  const refreshProfile = useCallback(
+    async (userOverride) => {
+      const targetUser = userOverride || sessionStorage.getItem('admin_user');
+      if (!targetUser || !sessionStorage.getItem('jwt_token')) return null;
+      try {
+        const data = await getProfile(targetUser);
+        setProfile(data);
+        return data;
+      } catch (err) {
+        if (err?.status === 401 || err?.status === 403) {
+          logout();
+        }
+        return null;
+      }
+    },
+    [logout]
+  );
 
   useEffect(() => {
     if (isAuthenticated && username && !profile) {
@@ -41,16 +57,6 @@ export function AuthProvider({ children }) {
       return { success: true, user: data.user };
     }
     return { success: false, message: data.message || 'Invalid credentials' };
-  }, []);
-
-  const logout = useCallback(() => {
-    sessionStorage.removeItem('admin_auth');
-    sessionStorage.removeItem('admin_user');
-    sessionStorage.removeItem('jwt_token');
-    setToken('');
-    setUsername('');
-    setProfile(null);
-    setIsAuthenticated(false);
   }, []);
 
   return (

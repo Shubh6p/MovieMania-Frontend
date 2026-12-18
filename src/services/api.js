@@ -38,7 +38,11 @@ export async function adminLogin(username, password) {
 // Admin Profile & Sessions
 export async function getProfile(username) {
   const res = await authFetch(`/api/profile?username=${encodeURIComponent(username)}`);
-  if (!res.ok) throw new Error('Failed to fetch profile');
+  if (!res.ok) {
+    const err = new Error('Failed to fetch profile');
+    err.status = res.status;
+    throw err;
+  }
   return res.json();
 }
 
