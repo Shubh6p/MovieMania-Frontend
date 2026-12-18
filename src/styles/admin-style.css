@@ -153,9 +153,9 @@
 
 .admin-app .nav a.active,
 .admin-app .nav button.nav-btn.active {
-  background-color: var(--primary);
+  background-color: #222;
   color: white;
-  border: 1px solid #fff;
+  border: 1px solid var(--primary);
 }
 
 .admin-app img.preview {

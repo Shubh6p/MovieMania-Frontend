@@ -65,11 +65,11 @@ export default function AdminLoginPage() {
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
         .login-input-glow {
-          padding-left: 36px;
+          padding-left: 44px;
           transition: all 0.3s ease-in-out;
         }
         .login-input-glow:focus {
-          padding-left: 50px;
+          padding-left: 54px;
           transform: scale(1.05);
           border: 2px solid #ff4d4f;
           box-shadow: 0 0 8px rgba(255, 77, 79, 0.7);
@@ -119,11 +119,11 @@ export default function AdminLoginPage() {
             <input
               type="text"
               id="username"
-              placeholder="   Username"
+              placeholder="Username"
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-6 py-3 bg-gray-700 text-white border border-gray-600 rounded-xl focus:outline-none placeholder-gray-400 login-input-glow"
+              className="w-full pr-6 pl-11 py-3 bg-gray-700 text-white border border-gray-600 rounded-xl focus:outline-none placeholder-gray-400 login-input-glow"
             />
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
               👤
@@ -134,11 +134,11 @@ export default function AdminLoginPage() {
             <input
               type="password"
               id="password"
-              placeholder="   Password"
+              placeholder="Password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-6 py-3 bg-gray-700 text-white border border-gray-600 rounded-xl focus:outline-none placeholder-gray-400 login-input-glow"
+              className="w-full pr-6 pl-11 py-3 bg-gray-700 text-white border border-gray-600 rounded-xl focus:outline-none placeholder-gray-400 login-input-glow"
             />
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
               🔒
