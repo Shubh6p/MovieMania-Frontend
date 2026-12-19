@@ -13,6 +13,8 @@ import {
   getBackupDownloadUrl,
 } from '../../services/api';
 import AddSeriesPanel from '../../components/admin/AddSeriesPanel';
+import AiUsagePanel from '../../components/admin/AiUsagePanel';
+import { AdminModalProvider, useAdminModal } from '../../components/admin/AdminModal';
 import {
   AddMoviePanel,
   EditMoviePanel,
@@ -29,12 +31,14 @@ const NAV_ITEMS = [
   { id: 'deleteMovie', label: '🗑 Delete Post' },
   { id: 'deleteSeries', label: '🗑 Delete Series' },
   { id: 'analyticsDashboard', label: '📊 Analytics' },
+  { id: 'aiUsage', label: '🤖 AI Usage & Chat' },
   { id: 'backupExport', label: '📥 Backup & Export' },
   { id: 'notifications', label: '🔔 Notifications' },
 ];
 
-export default function AdminDashboardPage() {
+function AdminDashboardContent() {
   const { isAuthenticated, username, profile, role, logout, refreshProfile } = useAuth();
+  const { showAlert, showConfirm } = useAdminModal();
   const navigate = useNavigate();
 
   const [activePanel, setActivePanel] = useState('myProfile');
@@ -157,6 +161,7 @@ export default function AdminDashboardPage() {
         'generateJSON',
         'backupExport',
         'analyticsDashboard',
+        'aiUsage',
         'notifications',
         'changePassword',
         'deleteMovie',
@@ -170,14 +175,14 @@ export default function AdminDashboardPage() {
     try {
       const res = await addAdmin(newAdmin);
       if (res.success) {
-        alert('✅ Admin added!');
+        await showAlert('✅ Admin added!');
         setNewAdmin({ username: '', password: '', role: '' });
         loadAdminsData();
       } else {
-        alert(`❌ ${res.error || 'Failed to add admin'}`);
+        showAlert(`❌ ${res.error || 'Failed to add admin'}`);
       }
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
@@ -187,43 +192,44 @@ export default function AdminDashboardPage() {
       if (res.success) {
         loadAdminsData();
       } else {
-        alert(`❌ ${res.error || 'Update failed'}`);
+        showAlert(`❌ ${res.error || 'Update failed'}`);
       }
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
   const handleDeleteAdmin = async (targetUser) => {
-    if (!window.confirm(`Delete admin "${targetUser}"?`)) return;
+    const confirmed = await showConfirm(`Delete admin "${targetUser}"?`);
+    if (!confirmed) return;
     try {
       const res = await deleteAdmin(targetUser);
       if (res.success) {
         loadAdminsData();
       } else {
-        alert(`❌ ${res.error || 'Delete failed'}`);
+        showAlert(`❌ ${res.error || 'Delete failed'}`);
       }
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
   const handleChangePassword = async () => {
     if (!pwTargetUser.trim() || !pwNewPassword) {
-      alert('Username and new password are required.');
+      showAlert('Username and new password are required.');
       return;
     }
     try {
       const res = await updateAdmin(pwTargetUser.trim(), { password: pwNewPassword });
       if (res.success) {
-        alert('✅ Password updated!');
+        await showAlert('✅ Password updated!');
         setPwTargetUser('');
         setPwNewPassword('');
       } else {
-        alert(`❌ ${res.error || 'Failed to update password'}`);
+        showAlert(`❌ ${res.error || 'Failed to update password'}`);
       }
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
@@ -238,15 +244,17 @@ export default function AdminDashboardPage() {
 
   const handleDeleteSelectedNotifications = async () => {
     if (selectedNotifs.length === 0) {
-      alert('No notifications selected.');
+      showAlert('No notifications selected.');
       return;
     }
+    const confirmed = await showConfirm(`Delete ${selectedNotifs.length} selected notification(s)?`);
+    if (!confirmed) return;
     try {
       const msg = await deleteNotifications(selectedNotifs);
-      alert(msg);
+      await showAlert(msg);
       loadNotificationsData();
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
@@ -573,6 +581,18 @@ export default function AdminDashboardPage() {
           )}
         </div>
 
+        {/* AI Usage & Chat History */}
+        <div
+          id="aiUsage"
+          className={`panel form-container ${activePanel === 'aiUsage' ? 'active' : ''}`}
+        >
+          <AiUsagePanel
+            active={activePanel === 'aiUsage'}
+            role={role}
+            locked={isLocked('aiUsage')}
+          />
+        </div>
+
         {/* Backup & Export */}
         <div id="backupExport" className={`panel form-container ${activePanel === 'backupExport' ? 'active' : ''}`}>
           {isLocked('backupExport') ? (
@@ -660,8 +680,8 @@ export default function AdminDashboardPage() {
                 {notifications.length === 0 ? (
                   <p>No notifications.</p>
                 ) : (
-                  notifications.map((n) => (
-                    <div key={n.timestamp} className="notification-item">
+                  notifications.map((n, idx) => (
+                    <div key={n._id || `${n.timestamp}-${idx}`} className="notification-item">
                       <div className="notif-row">
                         <span className="notif-text">
                           [{new Date(n.timestamp).toLocaleString()}] {n.message}
@@ -718,5 +738,13 @@ export default function AdminDashboardPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AdminDashboardPage() {
+  return (
+    <AdminModalProvider>
+      <AdminDashboardContent />
+    </AdminModalProvider>
   );
 }

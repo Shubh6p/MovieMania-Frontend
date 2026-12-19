@@ -175,9 +175,38 @@ export async function deleteNotifications(indexes) {
 }
 
 // Backups
-export function getBackupDownloadUrl(type) {
+export async function getBackupDownloadUrl(type) {
   if (type === 'zip') {
     return buildAuthenticatedUrl('/api/backup/zip');
   }
   return buildAuthenticatedUrl(`/api/backup/${encodeURIComponent(type)}`);
+}
+
+// AI Movie Assistant
+export async function askAiRecommendations(prompt) {
+  const res = await apiFetch('/api/ai/recommend', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.message || 'Failed to get AI recommendations');
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+export async function getAiUsage(page = 1, limit = 10) {
+  const res = await authFetch(`/api/ai/admin/usage?page=${page}&limit=${limit}`);
+  if (!res.ok) throw new Error('Failed to load AI usage stats');
+  return res.json();
+}
+
+export async function clearAiLogs() {
+  const res = await authFetch('/api/ai/admin/logs', {
+    method: 'DELETE',
+  });
+  return res.json();
 }

@@ -8,6 +8,7 @@ import {
   deleteMovie,
   deleteSeries,
 } from '../../services/api';
+import { useAdminModal } from './AdminModal';
 
 const EMPTY_MOVIE_FORM = {
   id: '',
@@ -26,6 +27,7 @@ const EMPTY_MOVIE_FORM = {
 };
 
 export function AddMoviePanel({ username, locked }) {
+  const { showAlert } = useAdminModal();
   const [form, setForm] = useState(EMPTY_MOVIE_FORM);
   const [posterFile, setPosterFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState('');
@@ -83,12 +85,12 @@ export function AddMoviePanel({ username, locked }) {
 
       const saved = await addMovie(movieObj);
       setOutput(JSON.stringify(saved, null, 2));
-      alert('✅ Movie added successfully!');
+      await showAlert('✅ Movie added successfully!');
       setForm(EMPTY_MOVIE_FORM);
       setPosterFile(null);
       setPreviewUrl('');
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
@@ -183,6 +185,7 @@ export function AddMoviePanel({ username, locked }) {
 }
 
 export function EditMoviePanel({ active, locked }) {
+  const { showAlert } = useAdminModal();
   const [movies, setMovies] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedId, setSelectedId] = useState('');
@@ -247,7 +250,7 @@ export function EditMoviePanel({ active, locked }) {
 
   const handleSaveEdits = async () => {
     if (!selectedId) {
-      alert('Please select a movie to edit.');
+      showAlert('Please select a movie to edit.');
       return;
     }
     try {
@@ -278,7 +281,7 @@ export function EditMoviePanel({ active, locked }) {
       };
 
       const msg = await updateMovie(selectedId, updatedMovie);
-      alert(msg);
+      await showAlert(msg);
       setSelectedId('');
       setForm(EMPTY_MOVIE_FORM);
       setPreviewUrl('');
@@ -286,7 +289,7 @@ export function EditMoviePanel({ active, locked }) {
       const refreshed = await getMovies();
       setMovies(Array.isArray(refreshed) ? refreshed : []);
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
@@ -412,6 +415,7 @@ export function EditMoviePanel({ active, locked }) {
 }
 
 export function DeleteMoviePanel({ active, username, locked }) {
+  const { showAlert, showConfirm } = useAdminModal();
   const [movies, setMovies] = useState([]);
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState('');
@@ -433,18 +437,19 @@ export function DeleteMoviePanel({ active, username, locked }) {
 
   const handleDelete = async () => {
     if (!selectedId) {
-      alert('Please select a movie.');
+      showAlert('Please select a movie.');
       return;
     }
-    if (!window.confirm(`Are you sure you want to delete movie "${selectedId}"?`)) return;
+    const confirmed = await showConfirm(`Are you sure you want to delete movie "${selectedId}"?`);
+    if (!confirmed) return;
     try {
       const data = await deleteMovie(selectedId, username);
-      alert(data.message || data.error || 'Movie deleted.');
+      await showAlert(data.message || data.error || 'Movie deleted.');
       setSelectedId('');
       const refreshed = await getMovies();
       setMovies(Array.isArray(refreshed) ? refreshed : []);
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
@@ -478,6 +483,7 @@ export function DeleteMoviePanel({ active, username, locked }) {
 }
 
 export function DeleteSeriesPanel({ active, locked }) {
+  const { showAlert, showConfirm } = useAdminModal();
   const [seriesList, setSeriesList] = useState([]);
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState('');
@@ -499,18 +505,19 @@ export function DeleteSeriesPanel({ active, locked }) {
 
   const handleDelete = async () => {
     if (!selectedId) {
-      alert('Please select a series.');
+      showAlert('Please select a series.');
       return;
     }
-    if (!window.confirm(`Are you sure you want to delete series "${selectedId}"?`)) return;
+    const confirmed = await showConfirm(`Are you sure you want to delete series "${selectedId}"?`);
+    if (!confirmed) return;
     try {
       const data = await deleteSeries(selectedId);
-      alert(data.message || data.error || 'Series deleted.');
+      await showAlert(data.message || data.error || 'Series deleted.');
       setSelectedId('');
       const refreshed = await getAllSeries();
       setSeriesList(Array.isArray(refreshed) ? refreshed : []);
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { addSeries } from '../../services/api';
+import { useAdminModal } from './AdminModal';
 
 function createEmptySeason(seasonNumber) {
   return {
@@ -12,6 +13,7 @@ function createEmptySeason(seasonNumber) {
 }
 
 export default function AddSeriesPanel({ username, locked }) {
+  const { showAlert } = useAdminModal();
   const [seriesId, setSeriesId] = useState('');
   const [seriesTitle, setSeriesTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -87,11 +89,11 @@ export default function AddSeriesPanel({ username, locked }) {
 
   const handleGenerateJSON = () => {
     if (!seriesId.trim() || !seriesTitle.trim()) {
-      alert('❌ Series ID and Title are required');
+      showAlert('❌ Series ID and Title are required');
       return;
     }
     if (seasons.length < 1) {
-      alert('❌ Enter valid number of seasons');
+      showAlert('❌ Enter valid number of seasons');
       return;
     }
     setOutput(JSON.stringify(buildPayload(), null, 2));
@@ -99,15 +101,15 @@ export default function AddSeriesPanel({ username, locked }) {
 
   const handleSave = async () => {
     if (!seriesId.trim() || !seriesTitle.trim()) {
-      alert('❌ Series ID and Title are required.');
+      showAlert('❌ Series ID and Title are required.');
       return;
     }
     try {
       const data = await addSeries(buildPayload());
-      alert('✅ Series added successfully!');
+      showAlert('✅ Series added successfully!');
       setOutput(JSON.stringify(data, null, 2));
     } catch (err) {
-      alert(`❌ ${err.message}`);
+      showAlert(`❌ ${err.message}`);
     }
   };
 
